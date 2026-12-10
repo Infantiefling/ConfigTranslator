@@ -10,9 +10,10 @@ class ParserTests(unittest.TestCase):
 
     def check_invalid(self, samples):
         """Проверить отказ с указанием строки и столбца."""
+        location = r"строка \d+, столбец"
         for sample in samples:
             with self.subTest(sample=sample):
-                with self.assertRaisesRegex(ValueError, r"строка \d+, столбец"):
+                with self.assertRaisesRegex(ValueError, location):
                     parse(sample)
 
     def test_numbers(self):
