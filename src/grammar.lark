@@ -1,0 +1,18 @@
+start: _WS? (declaration _WS?)* value _WS?
+declaration: NAME _WS? "<-" _WS? value _WS? ";"
+
+?value: NUMBER -> number
+      | STRING -> string
+      | array
+      | mapping
+      | reference
+
+array: "'(" _WS? [value (_WS value)* _WS?] ")"
+mapping: "([" _WS? [pair (_WS? "," _WS? pair)* _WS?] "])"
+pair: NAME _WS? ":" _WS? value
+reference: "#{" NAME "}"
+
+NUMBER: /[+-]?\d+\.\d+/
+STRING: /"[^"\r\n]*"/
+NAME: /[a-zA-Z][a-zA-Z0-9]*/
+_WS: /[ \t\r\n]+/
