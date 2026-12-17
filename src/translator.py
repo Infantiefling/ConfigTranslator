@@ -4,7 +4,7 @@ from decimal import Decimal
 
 import yaml
 from lark.exceptions import VisitError
-from lark.visitors import Transformer_NonRecursive as IterativeTransformer
+from lark import visitors
 from yaml import events
 
 from .parser import parse
@@ -17,7 +17,7 @@ def name_error(message, name):
     )
 
 
-class Values(IterativeTransformer):
+class Values(visitors.Transformer_NonRecursive):
     """Построить значения и запомнить константы одного документа."""
 
     def __init__(self):
